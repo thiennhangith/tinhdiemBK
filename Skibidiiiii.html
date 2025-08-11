@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ Dự đoán Cơ hội Đỗ Đại học 2025 - CNTT & SPKT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            color: #333;
+            transition: background 0.8s ease;
+        }
+        
+        /* Background cho từng chế độ */
+        .cntt-mode {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .spkt-mode {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .container {
+            max-width: 1400px; margin: 20px auto; background: #fff;
+            border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); overflow: hidden;
+        }
+        
+        /* Toggle Switch Styles */
+        .toggle-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e); 
+            padding: 25px; text-align: center; position: relative;
+            overflow: hidden;
+        }
+        
+        .toggle-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .toggle-section:hover::before {
+            left: 100%;
+        }
+        
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .toggle-label {
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-label.active {
+            font-size: 18px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 200px;
+            height: 60px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .toggle-switch.spkt-active {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+        
+        .toggle-switch:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 92px;
+            height: 52px;
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border-radius: 26px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .toggle-slider::before {
+            content: '💻';
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-switch.spkt-active .toggle-slider {
+            transform: translateX(96px);
+        }
+        
+        .toggle-switch.spkt-active .toggle-slider::before {
+            content: '🎓';
+        }
+        
+        .toggle-text {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            font-size: 14px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-text.left {
+            left: 25px;
+            opacity: 1;
+        }
+        
+        .toggle-text.right {
+            right: 25px;
+            opacity: 0.7;
+        }
+        
+        .toggle-switch.spkt-active .toggle-text.left {
+            opacity: 0.7;
+        }
+        
+        .toggle-switch.spkt-active .toggle-text.right {
+            opacity: 1;
+        }
+        
+        .mode-description {
+            margin-top: 15px;
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* CNTT Styles */
+        .cntt-header {
+            background: linear-gradient(135deg, #3498db, #2980b9); color: white;
+            padding: 30px; text-align: center;
+        }
+        
+        .cntt-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+        .cntt-header p { font-size: 16px; opacity: 0.9; }
+        
+        /* SPKT Styles */
+        .spkt-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b); color: white;
+            padding: 30px; text-align: center;
+        }
+        
+        .spkt-header h1 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+        .spkt-header p { font-size: 16px; opacity: 0.9; }
+        
+        .content { padding: 30px; }
+        .form-section { background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 30px; }
+        .form-title { font-size: 18px; font-weight: 600; color: #2c3e50; margin-bottom: 20px; text-align: center; }
+        form { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .input-group { display: flex; flex-direction: column; }
+        .full-width { grid-column: 1 / -1; }
+        label { margin-bottom: 8px; font-weight: 600; color: #555; font-size: 14px; }
+        .required-star { color: #e74c3c; font-weight: bold; }
+        .optional-note { color: #7f8c8d; font-size: 12px; font-style: italic; }
+        
+        input, select {
+            padding: 12px 15px; border: 2px solid #e1e8ed; border-radius: 8px;
+            font-size: 16px; transition: all 0.3s ease; background: white;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .cntt-mode input:focus, .cntt-mode select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .spkt-mode input:focus, .spkt-mode select:focus {
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+        
+        .submit-btn {
+            grid-column: 1 / -1; padding: 15px 30px; color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 18px; font-weight: bold; transition: all 0.3s ease; margin-top: 20px;
+        }
+        
+        .cntt-submit-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .cntt-submit-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3); 
+        }
+        
+        .spkt-submit-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .spkt-submit-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3); 
+        }
+        
+        /* Results Tables */
+        #results { margin-top: 30px; }
+        .results-title { text-align: center; font-size: 22px; font-weight: 700; color: #2c3e50; margin-bottom: 30px; }
+        
+        .table-section {
+            margin-bottom: 30px; background: white; border-radius: 10px;
+            overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .table-header { 
+            background: #34495e; color: white; padding: 15px 20px; 
+            font-weight: 600; font-size: 16px; display: flex; 
+            justify-content: space-between; align-items: center;
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 13px; }
+        th { background-color: #f8f9fa; font-weight: 600; color: #555; font-size: 12px; }
+        tr:hover { background-color: #f8f9fa; }
+        
+        .dau, .truot, .no-dgnl, .duoi-san, .manifest { font-weight: bold; padding: 4px 8px; border-radius: 15px; font-size: 11px; display: inline-block; }
+        .dau { color: #27ae60; background: #d5f4e6; }
+        .truot { color: #e74c3c; background: #fdeaea; }
+        .no-dgnl { color: #f39c12; background: #fef9e7; }
+        .duoi-san { color: #8e44ad; background: #f4ecf7; }
+        .manifest { color: #8e44ad; background: #f4ecf7; font-style: italic; }
+        
+        /* SPKT specific styles */
+        .score-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .score-card {
+            background: white; border-radius: 12px; padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 5px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+        .score-card:hover { transform: translateY(-5px); }
+        .score-card h3 { color: #e74c3c; margin-bottom: 15px; font-size: 18px; }
+        .score-value { font-size: 28px; font-weight: bold; color: #2c3e50; margin-bottom: 10px; }
+        .score-description { color: #666; font-size: 14px; }
+        
+        .semester-inputs {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+            margin-top: 10px;
+        }
+        .semester-input { text-align: center; }
+        .semester-input label { font-size: 12px; margin-bottom: 5px; color: #666; }
+        .semester-input input { padding: 10px 8px; font-size: 14px; text-align: center; }
+        
+        .rat-cao, .khong-ro { 
+            font-weight: bold; padding: 6px 12px; border-radius: 20px; 
+            font-size: 12px; display: inline-block; text-align: center; min-width: 80px;
+        }
+        .rat-cao { color: #1e88e5; background: #e3f2fd; }
+        .khong-ro { color: #f39c12; background: #fef9e7; }
+        
+        .filter-section {
+            background: #e8f4fd; padding: 20px; border-radius: 10px; margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        .filter-controls {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;
+            align-items: end;
+        }
+        .filter-btn {
+            padding: 10px 20px; background: #3498db; color: white; border: none;
+            border-radius: 6px; cursor: pointer; font-weight: 600;
+        }
+        .filter-btn:hover { background: #2980b9; }
+        
+        .statistics-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 20px; border-radius: 12px; text-align: center;
+        }
+        .stat-number { font-size: 32px; font-weight: bold; margin-bottom: 8px; }
+        .stat-label { font-size: 14px; opacity: 0.9; }
+        
+        .explanation {
+            background: #f8f9fa; border-radius: 10px; padding: 25px; margin-top: 30px;
+            border-left: 4px solid #3498db;
+        }
+        .explanation h2 { color: #2c3e50; margin-bottom: 20px; }
+        .explanation h3 { color: #34495e; margin-top: 20px; margin-bottom: 10px; }
+        .explanation ul { margin-left: 20px; }
+        .explanation li { margin-bottom: 8px; }
+        
+        .calculation-example {
+            background: #e8f5e8; padding: 15px; border-radius: 8px; margin: 10px 0;
+            border-left: 4px solid #27ae60; font-family: 'Courier New', monospace;
+            white-space: pre-line;
+        }
+        
+        .warning-note {
+            background: #fff3cd; padding: 15px; border-radius: 8px; margin: 15px 0;
+            border-left: 4px solid #ffc107; color: #856404;
+        }
+        
+        .official-link {
+            display: inline-block; padding: 8px 15px; background: #3498db;
+            color: white; text-decoration: none; border-radius: 5px; margin: 5px 0;
+            font-size: 14px; transition: background 0.3s ease;
+        }
+        .official-link:hover { background: #2980b9; }
+        
+        .links-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px;
+        }
+        
+        .thank-you-section {
+            text-align: center; margin: 20px 0; padding: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px; box-shadow: 0 5px 15px rgba(240, 147, 251, 0.2);
+            display: none;
+        }
+        
+        .thank-you-button {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white; border: none; padding: 8px 15px; font-size: 12px;
+            font-weight: bold; border-radius: 20px; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .thank-you-button:hover {
+            transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: scale(1.05);
+        }
+        
+        .thank-you-button.clicked {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            cursor: not-allowed;
+        }
+        
+        .thank-message {
+            margin-top: 10px; font-size: 18px; color: white;
+            font-weight: 700; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            display: none; line-height: 1.4;
+        }
+        
+        .footer {
+            text-align: center; padding: 15px; font-size: 10px;
+            color: #aaa; font-style: italic; background: #f8f9fa; border-top: 1px solid #eee;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .container { margin: 10px; border-radius: 10px; }
+            .content, .cntt-header, .spkt-header { padding: 20px; }
+            .cntt-header h1, .spkt-header h1 { font-size: 20px; }
+            form { grid-template-columns: 1fr; }
+            .semester-inputs { grid-template-columns: repeat(3, 1fr); }
+            .score-cards, .statistics-grid { grid-template-columns: 1fr; }
+            .filter-controls { grid-template-columns: 1fr; }
+            table { font-size: 11px; }
+            th, td { padding: 6px 8px; }
+            .calculation-example { font-size: 12px; }
+            .links-grid { grid-template-columns: 1fr; }
+            .thank-message { font-size: 16px; }
+            
+            .toggle-switch { width: 160px; height: 50px; }
+            .toggle-slider { width: 72px; height: 42px; }
+            .toggle-switch.spkt-active .toggle-slider { transform: translateX(76px); }
+            .toggle-text { font-size: 12px; }
+            .toggle-container { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body class="cntt-mode">
+    <div class="container">
+        <!-- Toggle Section -->
+        <div class="toggle-section">
+            <div class="toggle-container">
+                <div class="toggle-label cntt-label active">💻 Tính Điểm CNTT & Đại học Top</div>
+                
+                <div class="toggle-switch" onclick="switchMode()">
+                    <div class="toggle-slider"></div>
+                    <div class="toggle-text left">CNTT</div>
+                    <div class="toggle-text right">SPKT</div>
+                </div>
+                
+                <div class="toggle-label spkt-label">🎓 Tính Điểm Học Bạ SPKT</div>
+            </div>
+            <div class="mode-description" id="mode-description">
+                Dự đoán cơ hội đỗ các ngành CNTT top đầu TP.HCM với công thức chính thức
+            </div>
+        </div>
+
+        <!-- CNTT Content Section -->
+        <div id="cntt-section" class="content-section active">
+            <div class="cntt-header">
+                <h1>🎓 Công cụ Dự đoán Cơ hội đỗ các ngành CNTT Top đầu TP.HCM 2025</h1>
+                <p>Ước tính điểm xét tuyển và so sánh với điểm chuẩn các trường đại học hàng đầu <br><small>(Công cụ mang tính tham khảo, thỏa mãn tinh thần, ko chính xác)</small></p>
+            </div>
+            
+            <div class="content">
+                <div class="form-section">
+                    <div class="form-title">📝 Nhập thông tin điểm số của bạn</div>
+                    <form id="cntt-admission-form">
+                        <div class="input-group">
+                            <label for="cntt-dgnl-total">🎯 Tổng điểm thi ĐGNL (thang 1200) <span class="optional-note">*Để trống nếu không thi ĐGNL</span></label>
+                            <input type="number" id="cntt-dgnl-total" placeholder="Ví dụ: 1000 (Ngôn ngữ + Toán + TDKH)">
+                        </div>
+                        <div class="input-group">
+                            <label for="cntt-dgnl-math">📊 Điểm thành phần Toán ĐGNL (thang 300) <span class="optional-note">*Để trống nếu không thi ĐGNL</span></label>
+                            <input type="number" id="cntt-dgnl-math" placeholder="Ví dụ: 250 (chỉ điểm Toán)">
+                        </div>
+                        <div class="input-group">
+                            <label for="cntt-thpt-1">📝 Điểm thi THPT - Môn 1 <span class="required-star">*</span></label>
+                            <input type="number" step="0.01" id="cntt-thpt-1" placeholder="Ví dụ: 9.0" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="cntt-thpt-2">📝 Điểm thi THPT - Môn 2 <span class="required-star">*</span></label>
+                            <input type="number" step="0.01" id="cntt-thpt-2" placeholder="Ví dụ: 8.0" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="cntt-thpt-3">📝 Điểm thi THPT - Môn 3 <span class="required-star">*</span></label>
+                            <input type="number" step="0.01" id="cntt-thpt-3" placeholder="Ví dụ: 8.0" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="cntt-hoc-ba">📚 Tổng điểm học bạ 3 môn (3 năm THPT, thang 90) <span class="required-star">*</span></label>
+                            <input type="number" step="0.01" id="cntt-hoc-ba" placeholder="Ví dụ: 84.5 (tổng 3 năm)" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="cntt-uu-tien">🏆 Khu vực & Đối tượng ưu tiên</label>
+                            <select id="cntt-uu-tien">
+                                <option value="0,0">Không thuộc khu vực/đối tượng ưu tiên</option>
+                                <option value="0.75,30">Khu vực 1 (KV1) - THPT: +0.75 / ĐGNL: +30</option>
+                                <option value="0.5,20">Khu vực 2 - Nông thôn (KV2-NT) - THPT: +0.5 / ĐGNL: +20</option>
+                                <option value="0.25,10">Khu vực 2 (KV2) - THPT: +0.25 / ĐGNL: +10</option>
+                                <option value="2,80">Đối tượng ƯT 1-4 - THPT: +2.0 / ĐGNL: +80</option>
+                                <option value="1,40">Đối tượng ƯT 5-7 - THPT: +1.0 / ĐGNL: +40</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn cntt-submit-btn">🔍 DỰ ĐOÁN CƠ HỘI ĐỖ ĐẠI HỌC</button>
+                    </form>
+                </div>
+                
+                <div id="cntt-results" style="display:none;">
+                    <div class="results-title">📊 Kết quả dự đoán cơ hội đỗ đại học (tham khảo)</div>
+                    <div class="table-section">
+                        <div class="table-header">🏛️ ĐH Bách khoa TP.HCM (HCMUT) - Phương thức Tổng hợp</div>
+                        <table id="cntt-hcmut-results-table"><thead><tr><th>Ngành</th><th>Năm</th><th>Điểm Của Bạn</th><th>Điểm Chuẩn</th><th>Kết Quả</th></tr></thead><tbody></tbody></table>
+                    </div>
+                    <div class="table-section">
+                        <div class="table-header">💻 ĐH Công nghệ Thông tin (UIT)</div>
+                        <table id="cntt-uit-results-table"><thead><tr><th>Ngành</th><th>Phương thức</th><th>Năm</th><th>Điểm Của Bạn</th><th>Điểm Chuẩn</th><th>Kết Quả</th></tr></thead><tbody></tbody></table>
+                    </div>
+                    <div class="table-section">
+                        <div class="table-header">🔬 ĐH Khoa học Tự nhiên (HCMUS)</div>
+                        <table id="cntt-hcmus-results-table"><thead><tr><th>Ngành</th><th>Phương thức</th><th>Năm</th><th>Điểm Của Bạn</th><th>Điểm Chuẩn</th><th>Kết Quả</th></tr></thead><tbody></tbody></table>
+                    </div>
+                    <div class="table-section">
+                        <div class="table-header">🤖 Các ngành hot khác & Các trường khác tại TP.HCM</div>
+                        <table id="cntt-other-schools-table"><thead><tr><th>Trường</th><th>Ngành</th><th>Phương thức</th><th>Năm</th><th>Điểm Của Bạn</th><th>Điểm Chuẩn</th><th>Kết Quả</th></tr></thead><tbody></tbody></table>
+                    </div>
+                </div>
+
+                <div class="explanation" id="cntt-explanation-section" style="display:none;">
+                    <h2>📖 Giải thích chi tiết cách tính điểm của ĐH Bách khoa TP.HCM (HCMUT)</h2>
+                    
+                    <div class="warning-note">
+                        <strong>⚠️ Lưu ý quan trọng:</strong> Công cụ này chỉ mang tính chất tham khảo để thỏa mãn tinh thần. Kết quả có thể có sai lệch lớn so với tính toán chính thức của nhà trường. 
+                        Bạn nên kiểm tra lại theo công thức chính thức tại trang web của trường để đảm bảo độ chính xác.
+                    </div>
+
+                    <div id="cntt-detailed-calculation">
+                        <!-- Nội dung chi tiết sẽ được tạo bởi JavaScript -->
+                    </div>
+
+                    <h3>🔗 Kiểm tra công thức tuyển sinh chính thức của các trường</h3>
+                    <p>Để đảm bảo độ chính xác, vui lòng tham khảo các nguồn chính thức:</p>
+                    
+                    <div class="links-grid">
+                        <div>
+                            <h4>🏛️ ĐH Bách khoa TP.HCM (HCMUT)</h4>
+                            <a href="https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-tong-hop-2025" class="official-link" target="_blank">📋 Công thức 2025 (Chính thức)</a>
+                            <a href="https://hcmut.edu.vn/tuyen-sinh" class="official-link" target="_blank">🏛️ Trang tuyển sinh HCMUT</a>
+                        </div>
+                        
+                        <div>
+                            <h4>💻 ĐH Công nghệ Thông tin (UIT)</h4>
+                            <a href="https://www.uit.edu.vn/phuong-thuc-tuyen-sinh-truong-dai-hoc-cong-nghe-thong-tin-nam-2025-co-gi-moi" class="official-link" target="_blank">📋 Phương thức tuyển sinh 2025</a>
+                            <a href="https://tuyensinh.uit.edu.vn/" class="official-link" target="_blank">🎓 Trang tuyển sinh UIT</a>
+                        </div>
+                        
+                        <div>
+                            <h4>🔬 ĐH Khoa học Tự nhiên (HCMUS)</h4>
+                            <a href="https://hcmus.edu.vn/phuong-thuc-tuyen-sinh-nam-2024/" class="official-link" target="_blank">📋 Phương thức tuyển sinh</a>
+                            <a href="https://hcmus.edu.vn/" class="official-link" target="_blank">🏫 Trang chủ HCMUS</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="cntt-thank-you-section" class="thank-you-section">
+                    <button id="cntt-thank-btn" class="thank-you-button">💝 nút cảm ơn</button>
+                    <div id="cntt-thank-message" class="thank-message">
+                        <div>🎉 Chúc bạn đỗ NV1</div>
+                        <div>(Nhớ chừa 1 slot cho tui với)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPKT Content Section -->
+        <div id="spkt-section" class="content-section">
+            <div class="spkt-header">
+                <h1>🎓 Công cụ Tính Điểm Học Bạ SPKT TP.HCM 2025</h1>
+                <p>Dự đoán cơ hội đỗ với công thức chính thức - So sánh với điểm chuẩn thực tế các năm trước<br><small>(Công cụ tham khảo - Dữ liệu từ thông báo chính thức SPKT)</small></p>
+            </div>
+            
+            <div class="content">
+                <div class="form-section">
+                    <div class="form-title">📝 Nhập điểm học bạ 6 học kỳ THPT</div>
+                    <form id="spkt-hocba-form">
+                        <div class="input-group full-width">
+                            <label for="spkt-to-hop">🎯 Chọn tổ hợp môn xét tuyển <span class="required-star">*</span></label>
+                            <select id="spkt-to-hop" required>
+                                <option value="">-- Chọn tổ hợp môn --</option>
+                                <option value="A00">A00 - Toán, Lý, Hóa</option>
+                                <option value="A01">A01 - Toán, Lý, Tiếng Anh</option>
+                                <option value="C01">C01 - Toán, Văn, Lý</option>
+                                <option value="D01">D01 - Toán, Văn, Tiếng Anh</option>
+                                <option value="D07">D07 - Toán, Hóa, Tiếng Anh</option>
+                                <option value="D90">D90 - Toán, GDCD, Tiếng Anh</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>📊 Điểm Toán 6 học kỳ <span class="required-star">*</span></label>
+                            <div class="semester-inputs">
+                                <div class="semester-input">
+                                    <label>HK1-L10</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-toan-hk1-l10" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L10</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-toan-hk2-l10" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK1-L11</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-toan-hk1-l11" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L11</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-toan-hk2-l11" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK1-L12</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-toan-hk1-l12" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L12</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-toan-hk2-l12" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width" id="spkt-mon2-section">
+                            <label id="spkt-mon2-label">📊 Điểm môn 2 - 6 học kỳ <span class="required-star">*</span></label>
+                            <div class="semester-inputs">
+                                <div class="semester-input">
+                                    <label>HK1-L10</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon2-hk1-l10" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L10</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon2-hk2-l10" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK1-L11</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon2-hk1-l11" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L11</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon2-hk2-l11" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK1-L12</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon2-hk1-l12" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L12</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon2-hk2-l12" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width" id="spkt-mon3-section">
+                            <label id="spkt-mon3-label">📊 Điểm môn 3 - 6 học kỳ <span class="required-star">*</span></label>
+                            <div class="semester-inputs">
+                                <div class="semester-input">
+                                    <label>HK1-L10</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon3-hk1-l10" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L10</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon3-hk2-l10" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK1-L11</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon3-hk1-l11" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L11</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon3-hk2-l11" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK1-L12</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon3-hk1-l12" required>
+                                </div>
+                                <div class="semester-input">
+                                    <label>HK2-L12</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="spkt-mon3-hk2-l12" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="spkt-loai-truong">🏫 Loại trường THPT</label>
+                            <select id="spkt-loai-truong">
+                                <option value="0">Trường THPT thường (+0 điểm)</option>
+                                <option value="0.25">Trường THPT Top 200 (+0.25 điểm)</option>
+                                <option value="0.5">Trường THPT Chuyên (+0.5 điểm)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="spkt-uu-tien">🏆 Khu vực & Đối tượng ưu tiên</label>
+                            <select id="spkt-uu-tien">
+                                <option value="0">Không thuộc KV/ĐT ưu tiên (+0 điểm)</option>
+                                <option value="0.75">Khu vực 1 (KV1) (+0.75 điểm)</option>
+                                <option value="0.5">Khu vực 2 - Nông thôn (KV2-NT) (+0.5 điểm)</option>
+                                <option value="0.25">Khu vực 2 (KV2) (+0.25 điểm)</option>
+                                <option value="2">Đối tượng ƯT 1-4 (+2.0 điểm)</option>
+                                <option value="1">Đối tượng ƯT 5-7 (+1.0 điểm)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="submit-btn spkt-submit-btn">🔍 TÍNH ĐIỂM VÀ DỰ ĐOÁN CƠ HỘI ĐỖ</button>
+                    </form>
+                </div>
+                
+                <div id="spkt-results" style="display:none;">
+                    <div class="results-title">📊 Kết quả tính điểm học bạ SPKT 2025</div>
+                    
+                    <div class="score-cards">
+                        <div class="score-card">
+                            <h3>🆕 Điểm theo công thức mới 2025</h3>
+                            <div class="score-value" id="spkt-diem-moi-2025">0.00</div>
+                            <div class="score-description">Nhân đôi điểm môn chính (Toán)</div>
+                        </div>
+                        <div class="score-card">
+                            <h3>📅 Điểm theo công thức cũ</h3>
+                            <div class="score-value" id="spkt-diem-cu">0.00</div>
+                            <div class="score-description">Tổng 3 môn không nhân hệ số</div>
+                        </div>
+                        <div class="score-card">
+                            <h3>📈 Chênh lệch (Mới - Cũ)</h3>
+                            <div class="score-value" id="spkt-chenh-lech">0.00</div>
+                            <div class="score-description" id="spkt-chenh-lech-desc">So với công thức cũ</div>
+                        </div>
+                    </div>
+
+                    <div class="statistics-grid" id="spkt-statistics">
+                        <!-- Thống kê sẽ được tạo bởi JavaScript -->
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 style="margin-bottom: 15px; color: #2c3e50;">🔍 Lọc và tìm kiếm ngành</h3>
+                        <div class="filter-controls">
+                            <div>
+                                <label for="spkt-filter-year">Năm:</label>
+                                <select id="spkt-filter-year">
+                                    <option value="all">Tất cả các năm</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="spkt-filter-result">Kết quả:</label>
+                                <select id="spkt-filter-result">
+                                    <option value="all">Tất cả</option>
+                                    <option value="pass">Có thể đậu</option>
+                                    <option value="fail">Khó đậu</option>
+                                    <option value="border">Biên giới</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="spkt-search-major">Tìm ngành:</label>
+                                <input type="text" id="spkt-search-major" placeholder="Nhập tên ngành...">
+                            </div>
+                            <button class="filter-btn" onclick="spktApplyFilters()">🔍 Áp dụng bộ lọc</button>
+                        </div>
+                    </div>
+
+                    <div class="table-section">
+                        <div class="table-header">
+                            🏛️ So sánh với điểm chuẩn chính thức các ngành SPKT
+                        </div>
+                        <div style="max-height: 600px; overflow-y: auto;">
+                            <table id="spkt-comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ngành học</th>
+                                        <th>Mã ngành</th>
+                                        <th>Năm</th>
+                                        <th>Điểm của bạn</th>
+                                        <th>Điểm chuẩn</th>
+                                        <th>Chênh lệch</th>
+                                        <th>Dự đoán</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="explanation" id="spkt-explanation-section" style="display:none;">
+                    <h2>📖 Giải thích chi tiết cách tính điểm học bạ SPKT 2025</h2>
+                    
+                    <div class="warning-note">
+                        <strong>⚠️ Lưu ý quan trọng:</strong> Công cụ này sử dụng dữ liệu điểm chuẩn chính thức từ SPKT 2022-2024. 
+                        Điểm chuẩn 2025 sẽ khác do thay đổi công thức tính điểm (nhân đôi môn chính). 
+                        Kết quả chỉ mang tính tham khảo - vui lòng kiểm tra thông báo chính thức tại website SPKT.
+                    </div>
+
+                    <div id="spkt-detailed-calculation">
+                        <!-- Nội dung chi tiết sẽ được tạo bởi JavaScript -->
+                    </div>
+
+                    <h3>🔗 Kiểm tra thông tin chính thức</h3>
+                    <p>Để đảm bảo độ chính xác tuyệt đối, vui lòng tham khảo:</p>
+                    <ul>
+                        <li><a href="https://hcmute.edu.vn/" target="_blank">🏫 Website chính thức SPKT TP.HCM</a></li>
+                        <li><a href="https://tuyensinh.hcmute.edu.vn/" target="_blank">🎓 Trang tuyển sinh SPKT</a></li>
+                        <li><a href="https://www.facebook.com/tuyensinh.hcmute" target="_blank">📘 Fanpage tuyển sinh SPKT</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ for students 2025 | Manifest NT Thien Nhan đậu NV1 ❤️✨
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let cnttUserInputData = {};
+        let spktUserInputData = {};
+        let spktAllResults = [];
+        
+        // Toggle functionality
+        function switchMode() {
+            const body = document.body;
+            const toggleSwitch = document.querySelector('.toggle-switch');
+            const cnttSection = document.getElementById('cntt-section');
+            const spktSection = document.getElementById('spkt-section');
+            const cnttLabel = document.querySelector('.cntt-label');
+            const spktLabel = document.querySelector('.spkt-label');
+            const modeDescription = document.getElementById('mode-description');
+            
+            if (body.classList.contains('cntt-mode')) {
+                // Switch to SPKT mode
+                body.classList.remove('cntt-mode');
+                body.classList.add('spkt-mode');
+                toggleSwitch.classList.add('spkt-active');
+                cnttSection.classList.remove('active');
+                spktSection.classList.add('active');
+                cnttLabel.classList.remove('active');
+                spktLabel.classList.add('active');
+                modeDescription.textContent = 'Tính điểm học bạ với công thức chính thức SPKT, so sánh với điểm chuẩn thực tế';
+            } else {
+                // Switch to CNTT mode
+                body.classList.remove('spkt-mode');
+                body.classList.add('cntt-mode');
+                toggleSwitch.classList.remove('spkt-active');
+                spktSection.classList.remove('active');
+                cnttSection.classList.add('active');
+                spktLabel.classList.remove('active');
+                cnttLabel.classList.add('active');
+                modeDescription.textContent = 'Dự đoán cơ hội đỗ các ngành CNTT top đầu TP.HCM với công thức chính thức';
+            }
+        }
+
+        // CNTT Section JavaScript
+        document.getElementById('cntt-admission-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Parse priority values (THPT,DGNL)
+            const uuTienValues = document.getElementById('cntt-uu-tien').value.split(',');
+            const uuTienTHPT = parseFloat(uuTienValues[0]) || 0;
+            const uuTienDGNL = parseFloat(uuTienValues[1]) || 0;
+            
+            cnttUserInputData = {
+                dgnlTotal: document.getElementById('cntt-dgnl-total').value,
+                dgnlMath: document.getElementById('cntt-dgnl-math').value,
+                thpt1: parseFloat(document.getElementById('cntt-thpt-1').value) || 0,
+                thpt2: parseFloat(document.getElementById('cntt-thpt-2').value) || 0,
+                thpt3: parseFloat(document.getElementById('cntt-thpt-3').value) || 0,
+                hocBa: parseFloat(document.getElementById('cntt-hoc-ba').value) || 0,
+                uuTienTHPT: uuTienTHPT,
+                uuTienDGNL: uuTienDGNL,
+                uuTienText: document.getElementById('cntt-uu-tien').options[document.getElementById('cntt-uu-tien').selectedIndex].text
+            };
+
+            const dgnlTotal = cnttUserInputData.dgnlTotal ? parseFloat(cnttUserInputData.dgnlTotal) : 0;
+            const dgnlMath = cnttUserInputData.dgnlMath ? parseFloat(cnttUserInputData.dgnlMath) : 0;
+            const hasDGNL = cnttUserInputData.dgnlTotal && cnttUserInputData.dgnlTotal.trim() !== '';
+            const tongDiemTHPT = cnttUserInputData.thpt1 + cnttUserInputData.thpt2 + cnttUserInputData.thpt3;
+            
+            let dxt_hcmut_2025, dxt_hcmut_2024, dxt_hcmut_2023, dxt_hcmut_2022;
+
+            if (hasDGNL) {
+                // NĂM 2025
+                const diemDGNL_HesoToan = dgnlTotal + dgnlMath; 
+                const diemNangLuc_2025 = diemDGNL_HesoToan / 15;
+                const diemTHPT_qd_2025 = (tongDiemTHPT / 3) * 10;
+                const diemHocBa_qd_2025 = (cnttUserInputData.hocBa / 9) * 10;
+                const diemHocLuc_2025 = (diemNangLuc_2025 * 0.7) + (diemTHPT_qd_2025 * 0.2) + (diemHocBa_qd_2025 * 0.1);
+                
+                const diemUuTienQuyDoi = (cnttUserInputData.uuTienTHPT / 30) * 100;
+                
+                let diemUuTien_2025;
+                if (diemHocLuc_2025 >= 75) {
+                    diemUuTien_2025 = diemUuTienQuyDoi * (100 - diemHocLuc_2025) / 25;
+                } else {
+                    diemUuTien_2025 = diemUuTienQuyDoi;
+                }
+                dxt_hcmut_2025 = diemHocLuc_2025 + diemUuTien_2025;
+
+                // NĂM 2024
+                const dgnl_qd_90_2024 = dgnlTotal * (90 / 990);
+                dxt_hcmut_2024 = (dgnl_qd_90_2024 * 0.7) + (tongDiemTHPT * 3 * 0.2) + (cnttUserInputData.hocBa * 0.1) + cnttUserInputData.uuTienTHPT;
+                
+                // NĂM 2023
+                dxt_hcmut_2023 = (dgnl_qd_90_2024 * 0.75) + (tongDiemTHPT * 3 * 0.2) + (cnttUserInputData.hocBa * 0.05) + cnttUserInputData.uuTienTHPT;
+
+                // NĂM 2022
+                dxt_hcmut_2022 = (dgnl_qd_90_2024 * 0.7) + (tongDiemTHPT * 3 * 0.2) + (cnttUserInputData.hocBa * 0.1) + cnttUserInputData.uuTienTHPT;
+            } else {
+                // TRƯỜNG HỢP KHÔNG CÓ ĐGNL
+                const diemTHPT_qd_2025 = (tongDiemTHPT / 3) * 10;
+                const diemHocBa_qd_2025 = (cnttUserInputData.hocBa / 9) * 10;
+                const diemNangLuc_2025_noDGNL = diemTHPT_qd_2025 * 0.75;
+                const diemHocLuc_2025_noDGNL = (diemNangLuc_2025_noDGNL * 0.7) + (diemTHPT_qd_2025 * 0.2) + (diemHocBa_qd_2025 * 0.1);
+                
+                const diemUuTienQuyDoi_noDGNL = (cnttUserInputData.uuTienTHPT / 30) * 100;
+                
+                let diemUuTien_2025_noDGNL;
+                if (diemHocLuc_2025_noDGNL >= 75) {
+                    diemUuTien_2025_noDGNL = diemUuTienQuyDoi_noDGNL * (100 - diemHocLuc_2025_noDGNL) / 25;
+                } else {
+                    diemUuTien_2025_noDGNL = diemUuTienQuyDoi_noDGNL;
+                }
+                dxt_hcmut_2025 = diemHocLuc_2025_noDGNL + diemUuTien_2025_noDGNL;
+
+                // Các năm khác - ước tính
+                const simulated_dgnl_qd_90 = 0.75 * (tongDiemTHPT / 30 * 1200) * (90 / 990);
+                dxt_hcmut_2024 = (simulated_dgnl_qd_90 * 0.7) + (tongDiemTHPT * 3 * 0.2) + (cnttUserInputData.hocBa * 0.1) + cnttUserInputData.uuTienTHPT;
+                dxt_hcmut_2023 = (simulated_dgnl_qd_90 * 0.75) + (tongDiemTHPT * 3 * 0.2) + (cnttUserInputData.hocBa * 0.05) + cnttUserInputData.uuTienTHPT;
+                dxt_hcmut_2022 = (simulated_dgnl_qd_90 * 0.7) + (tongDiemTHPT * 3 * 0.2) + (cnttUserInputData.hocBa * 0.1) + cnttUserInputData.uuTienTHPT;
+            }
+
+            // SỬA LỖI CHÍNH: Tính điểm ĐGNL và THPT riêng biệt với điểm ưu tiên đúng
+            const dxt_thpt = tongDiemTHPT + cnttUserInputData.uuTienTHPT;
+            let dxt_dgnl = null;
+            
+            if (hasDGNL) {
+                // Tính điểm ưu tiên ĐGNL với công thức giảm dần
+                let diemUuTienDGNL = cnttUserInputData.uuTienDGNL;
+                if (dgnlTotal >= 900) {
+                    diemUuTienDGNL = ((1200 - dgnlTotal) / 300) * cnttUserInputData.uuTienDGNL;
+                }
+                dxt_dgnl = dgnlTotal + diemUuTienDGNL;
+            }
+            
+            cnttDisplayResults({
+                hcmut_2025: dxt_hcmut_2025, hcmut_2024: dxt_hcmut_2024, hcmut_2023: dxt_hcmut_2023, hcmut_2022: dxt_hcmut_2022,
+                thpt: dxt_thpt, dgnl: dxt_dgnl, hasDGNL: hasDGNL
+            });
+
+            cnttGenerateDetailedExplanation(hasDGNL);
+            cnttShowThankYouButton();
+        });
+
+        function cnttDisplayResults(scores) {
+            document.getElementById('cntt-results').style.display = 'block';
+            document.getElementById('cntt-explanation-section').style.display = 'block';
+
+            const getKetQua = (diem, chuan) => {
+                if (diem === null) return `<span class="no-dgnl">Không áp dụng</span>`;
+                return diem >= chuan ? `<span class="dau">ĐẬU</span>` : `<span class="truot">TRƯỢT</span>`;
+            };
+            const renderRow = (tbody, data) => {
+                const row = tbody.insertRow();
+                data.forEach(cellData => row.insertCell().innerHTML = cellData);
+            };
+
+            const tables = {
+                hcmut: document.getElementById('cntt-hcmut-results-table').getElementsByTagName('tbody')[0],
+                uit: document.getElementById('cntt-uit-results-table').getElementsByTagName('tbody')[0],
+                hcmus: document.getElementById('cntt-hcmus-results-table').getElementsByTagName('tbody')[0],
+                other: document.getElementById('cntt-other-schools-table').getElementsByTagName('tbody')[0]
+            };
+            Object.values(tables).forEach(tbody => tbody.innerHTML = '');
+
+            const hcmutData = [
+                ['Khoa học Máy tính', 2025, scores.hcmut_2025.toFixed(2), 'Chờ công bố', `<span class="manifest">Vũ trụ tin tưởng em=))</span>`],
+                ['Khoa học Máy tính', 2024, scores.hcmut_2024.toFixed(2), 84.16, getKetQua(scores.hcmut_2024, 84.16)],
+                ['Khoa học Máy tính', 2023, scores.hcmut_2023.toFixed(2), 79.84, getKetQua(scores.hcmut_2023, 79.84)],
+                ['Khoa học Máy tính', 2022, scores.hcmut_2022.toFixed(2), 75.99, getKetQua(scores.hcmut_2022, 75.99)],
+                ['Kỹ thuật Máy tính', 2024, scores.hcmut_2024.toFixed(2), 82.87, getKetQua(scores.hcmut_2024, 82.87)],
+                ['Khoa học Dữ liệu', 2024, scores.hcmut_2024.toFixed(2), 82.14, getKetQua(scores.hcmut_2024, 82.14)],
+                ['Cơ điện tử', 2024, scores.hcmut_2024.toFixed(2), 79.28, getKetQua(scores.hcmut_2024, 79.28)],
+                ['Tự động hóa', 2024, scores.hcmut_2024.toFixed(2), 79.11, getKetQua(scores.hcmut_2024, 79.11)]
+            ];
+            hcmutData.forEach(data => renderRow(tables.hcmut, data));
+
+            const uitData = [
+                ['Khoa học Máy tính', 'THPT', 2024, scores.thpt.toFixed(2), 27.3, getKetQua(scores.thpt, 27.3)],
+                ['Khoa học Máy tính', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 910, getKetQua(scores.dgnl, 910)],
+                ['Khoa học Máy tính', 'THPT', 2022, scores.thpt.toFixed(2), 27.1, getKetQua(scores.thpt, 27.1)],
+                ['Khoa học Máy tính', 'ĐGNL', 2022, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 888, getKetQua(scores.dgnl, 888)],
+                ['Trí tuệ Nhân tạo', 'THPT', 2024, scores.thpt.toFixed(2), 28.3, getKetQua(scores.thpt, 28.3)],
+                ['Trí tuệ Nhân tạo', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 980, getKetQua(scores.dgnl, 980)],
+                ['Trí tuệ Nhân tạo', 'THPT', 2022, scores.thpt.toFixed(2), 28.0, getKetQua(scores.thpt, 28.0)],
+                ['Trí tuệ Nhân tạo', 'ĐGNL', 2022, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 940, getKetQua(scores.dgnl, 940)],
+                ['Khoa học Dữ liệu', 'THPT', 2024, scores.thpt.toFixed(2), 27.5, getKetQua(scores.thpt, 27.5)],
+                ['Khoa học Dữ liệu', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 935, getKetQua(scores.dgnl, 935)],
+                ['Khoa học Dữ liệu', 'THPT', 2022, scores.thpt.toFixed(2), 27.05, getKetQua(scores.thpt, 27.05)],
+                ['Khoa học Dữ liệu', 'ĐGNL', 2022, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 880, getKetQua(scores.dgnl, 880)],
+                ['Thiết kế Vi mạch', 'THPT', 2024, scores.thpt.toFixed(2), 26.5, getKetQua(scores.thpt, 26.5)],
+                ['Thiết kế Vi mạch', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 920, getKetQua(scores.dgnl, 920)],
+                ['Kỹ thuật Phần mềm', 'THPT', 2024, scores.thpt.toFixed(2), 26.85, getKetQua(scores.thpt, 26.85)],
+                ['Kỹ thuật Phần mềm', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 920, getKetQua(scores.dgnl, 920)],
+                ['Kỹ thuật Phần mềm', 'THPT', 2022, scores.thpt.toFixed(2), 28.05, getKetQua(scores.thpt, 28.05)],
+                ['Kỹ thuật Phần mềm', 'ĐGNL', 2022, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 895, getKetQua(scores.dgnl, 895)],
+                ['Công nghệ Thông tin', 'THPT', 2024, scores.thpt.toFixed(2), 26.9, getKetQua(scores.thpt, 26.9)],
+                ['Công nghệ Thông tin', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 920, getKetQua(scores.dgnl, 920)],
+                ['An toàn Thông tin', 'THPT', 2024, scores.thpt.toFixed(2), 26.3, getKetQua(scores.thpt, 26.3)],
+                ['An toàn Thông tin', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 915, getKetQua(scores.dgnl, 915)],
+                ['An toàn Thông tin', 'THPT', 2022, scores.thpt.toFixed(2), 26.95, getKetQua(scores.thpt, 26.95)],
+                ['An toàn Thông tin', 'ĐGNL', 2022, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 858, getKetQua(scores.dgnl, 858)],
+                ['Kỹ thuật Máy tính', 'THPT', 2024, scores.thpt.toFixed(2), 26.25, getKetQua(scores.thpt, 26.25)],
+                ['Kỹ thuật Máy tính', 'THPT', 2022, scores.thpt.toFixed(2), 26.55, getKetQua(scores.thpt, 26.55)],
+                ['Kỹ thuật Máy tính', 'ĐGNL', 2022, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 843, getKetQua(scores.dgnl, 843)],
+                ['Thương mại Điện tử', 'THPT', 2024, scores.thpt.toFixed(2), 26.12, getKetQua(scores.thpt, 26.12)],
+                ['Hệ thống Thông tin', 'THPT', 2024, scores.thpt.toFixed(2), 26.25, getKetQua(scores.thpt, 26.25)]
+            ];
+            uitData.forEach(data => renderRow(tables.uit, data));
+
+            const hcmusData = [
+                ['KHMT (Tiên tiến)', 'THPT', 2024, scores.thpt.toFixed(2), 28.5, getKetQua(scores.thpt, 28.5)],
+                ['KHMT (Tiên tiến)', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 1052, getKetQua(scores.dgnl, 1052)],
+                ['KHMT (Tiên tiến)', 'THPT', 2023, scores.thpt.toFixed(2), 28.05, getKetQua(scores.thpt, 28.05)],
+                ['KHMT (Tiên tiến)', 'ĐGNL', 2023, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 1035, getKetQua(scores.dgnl, 1035)],
+                
+                ['Trí tuệ Nhân tạo', 'THPT', 2024, scores.thpt.toFixed(2), 27.7, getKetQua(scores.thpt, 27.7)],
+                ['Trí tuệ Nhân tạo', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 1032, getKetQua(scores.dgnl, 1032)],
+                ['Trí tuệ Nhân tạo', 'THPT', 2023, scores.thpt.toFixed(2), 27.0, getKetQua(scores.thpt, 27.0)],
+                ['Trí tuệ Nhân tạo', 'ĐGNL', 2023, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 1001, getKetQua(scores.dgnl, 1001)],
+                
+                ['Khoa học Dữ liệu', 'THPT', 2024, scores.thpt.toFixed(2), 26.85, getKetQua(scores.thpt, 26.85)],
+                ['Khoa học Dữ liệu', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 980, getKetQua(scores.dgnl, 980)],
+                
+                ['Nhóm CNTT & Máy tính', 'THPT', 2024, scores.thpt.toFixed(2), 26.75, getKetQua(scores.thpt, 26.75)],
+                ['Nhóm CNTT & Máy tính', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 945, getKetQua(scores.dgnl, 945)],
+                
+                ['CNTT (tăng cường TA)', 'THPT', 2024, scores.thpt.toFixed(2), 26.0, getKetQua(scores.thpt, 26.0)],
+                ['CNTT (tăng cường TA)', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 925, getKetQua(scores.dgnl, 925)],
+                
+                ['Nhóm Toán học', 'THPT', 2024, scores.thpt.toFixed(2), 25.55, getKetQua(scores.thpt, 25.55)],
+                ['Nhóm Toán học', 'ĐGNL', 2024, scores.dgnl ? scores.dgnl.toFixed(2) : 'N/A', 870, getKetQua(scores.dgnl, 870)]
+            ];
+            hcmusData.forEach(data => renderRow(tables.hcmus, data));
+
+            const otherData = [
+                ['HCMUT', 'Logistics & QLCCU', 'Tổng hợp', 2024, scores.hcmut_2024.toFixed(2), 78.5, getKetQua(scores.hcmut_2024, 78.5)],
+                ['HCMUT', 'Kỹ thuật Cơ khí', 'Tổng hợp', 2024, scores.hcmut_2024.toFixed(2), 76.8, getKetQua(scores.hcmut_2024, 76.8)],
+                ['HCMUT', 'Kỹ thuật Điện tử-VT', 'Tổng hợp', 2024, scores.hcmut_2024.toFixed(2), 80.03, getKetQua(scores.hcmut_2024, 80.03)],
+                ['HCMUT', 'Thiết kế Vi mạch', 'Tổng hợp', 2024, scores.hcmut_2024.toFixed(2), 80.03, getKetQua(scores.hcmut_2024, 80.03)],
+                ['SPKT', 'Sư phạm Tiếng Anh', 'THPT', 2024, scores.thpt.toFixed(2), 27.5, getKetQua(scores.thpt, 27.5)],
+                ['SPKT', 'Điều khiển Tự động hóa', 'THPT', 2024, scores.thpt.toFixed(2), 26.14, getKetQua(scores.thpt, 26.14)],
+                ['SPKT', 'Công nghệ Thông tin', 'THPT', 2024, scores.thpt.toFixed(2), 25.97, getKetQua(scores.thpt, 25.97)],
+                ['SPKT', 'Kinh doanh quốc tế', 'THPT', 2023, scores.thpt.toFixed(2), 27.25, getKetQua(scores.thpt, 27.25)],
+                ['SPKT', 'Sư phạm Tiếng Anh', 'THPT', 2023, scores.thpt.toFixed(2), 27.2, getKetQua(scores.thpt, 27.2)],
+                ['SPKT', 'Thương mại điện tử', 'THPT', 2023, scores.thpt.toFixed(2), 27.0, getKetQua(scores.thpt, 27.0)],
+                ['SPKT', 'Cơ điện tử', 'THPT', 2023, scores.thpt.toFixed(2), 26.5, getKetQua(scores.thpt, 26.5)],
+                ['SPKT', 'Robot & AI (CLC TV)', 'THPT', 2024, scores.thpt.toFixed(2), 26.75, getKetQua(scores.thpt, 26.75)],
+                ['SPKT', 'Hệ thống nhúng & IoT', 'THPT', 2024, scores.thpt.toFixed(2), 26.0, getKetQua(scores.thpt, 26.0)],
+                ['PTIT', 'Thiết kế Vi mạch', 'THPT', 2024, scores.thpt.toFixed(2), 26.35, getKetQua(scores.thpt, 26.35)],
+                ['PTIT', 'Khoa học Máy tính', 'THPT', 2024, scores.thpt.toFixed(2), 26.31, getKetQua(scores.thpt, 26.31)],
+                ['IUH', 'Khoa học Máy tính', 'THPT', 2024, scores.thpt.toFixed(2), 24.9, getKetQua(scores.thpt, 24.9)],
+                ['HUTECH', 'Công nghệ Thông tin', 'THPT', 2024, scores.thpt.toFixed(2), 21.0, getKetQua(scores.thpt, 21.0)],
+                ['TDU', 'Công nghệ Thông tin', 'THPT', 2024, scores.thpt.toFixed(2), 21.0, getKetQua(scores.thpt, 21.0)]
+            ];
+            otherData.forEach(data => renderRow(tables.other, data));
+
+            document.getElementById('cntt-results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cnttGenerateDetailedExplanation(hasDGNL) {
+            const container = document.getElementById('cntt-detailed-calculation');
+            const dgnlTotal = cnttUserInputData.dgnlTotal ? parseFloat(cnttUserInputData.dgnlTotal) : 0;
+            const dgnlMath = cnttUserInputData.dgnlMath ? parseFloat(cnttUserInputData.dgnlMath) : 0;
+            const tongDiemTHPT = cnttUserInputData.thpt1 + cnttUserInputData.thpt2 + cnttUserInputData.thpt3;
+
+            let html = `<h3>📊 Áp dụng với dữ liệu bạn vừa nhập</h3>`;
+            
+            html += `<div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                <strong>Dữ liệu đầu vào:</strong><br>
+                • Tổng điểm ĐGNL: ${hasDGNL ? dgnlTotal : 'Không có'}<br>
+                • Điểm thành phần Toán ĐGNL: ${hasDGNL ? dgnlMath : 'Không có'}<br>
+                • Điểm THPT: ${cnttUserInputData.thpt1} + ${cnttUserInputData.thpt2} + ${cnttUserInputData.thpt3} = ${tongDiemTHPT.toFixed(2)}<br>
+                • Tổng điểm học bạ 3 năm: ${cnttUserInputData.hocBa}<br>
+                • Ưu tiên: ${cnttUserInputData.uuTienText}
+            </div>`;
+
+            if (hasDGNL) {
+                html += `<h3>🔍 Giải thích cách tính điểm ưu tiên ĐGNL</h3>`;
+                const diemUuTienGoc = cnttUserInputData.uuTienDGNL;
+                let diemUuTienThucTe = diemUuTienGoc;
+                if (dgnlTotal >= 900) {
+                    diemUuTienThucTe = ((1200 - dgnlTotal) / 300) * diemUuTienGoc;
+                    html += `<div class="calculation-example">✅ Điểm ĐGNL ≥ 900 → Áp dụng công thức giảm dần
+
+Điểm ưu tiên = [(1200 - ${dgnlTotal}) ÷ 300] × ${diemUuTienGoc}
+            = [${1200 - dgnlTotal} ÷ 300] × ${diemUuTienGoc}
+            = ${((1200 - dgnlTotal) / 300).toFixed(3)} × ${diemUuTienGoc}
+            = ${diemUuTienThucTe.toFixed(2)} điểm
+
+🏁 ĐIỂM XÉT TUYỂN ĐGNL = ${dgnlTotal} + ${diemUuTienThucTe.toFixed(2)} = ${(dgnlTotal + diemUuTienThucTe).toFixed(2)}</div>`;
+                } else {
+                    html += `<div class="calculation-example">✅ Điểm ĐGNL < 900 → Giữ nguyên điểm ưu tiên
+
+🏁 ĐIỂM XÉT TUYỂN ĐGNL = ${dgnlTotal} + ${diemUuTienGoc} = ${(dgnlTotal + diemUuTienGoc).toFixed(2)}</div>`;
+                }
+
+                const diemDGNL_HesoToan = dgnlTotal + dgnlMath;
+                const diemNangLuc_2025 = diemDGNL_HesoToan / 15;
+                const diemTHPT_qd_2025 = (tongDiemTHPT / 3) * 10;
+                const diemHocBa_qd_2025 = (cnttUserInputData.hocBa / 9) * 10;
+                const diemHocLuc_2025 = (diemNangLuc_2025 * 0.7) + (diemTHPT_qd_2025 * 0.2) + (diemHocBa_qd_2025 * 0.1);
+                
+                const diemUuTienQuyDoi = (cnttUserInputData.uuTienTHPT / 30) * 100;
+                let diemUuTien_2025;
+                if (diemHocLuc_2025 >= 75) {
+                    diemUuTien_2025 = diemUuTienQuyDoi * (100 - diemHocLuc_2025) / 25;
+                } else {
+                    diemUuTien_2025 = diemUuTienQuyDoi;
+                }
+                const tongDiem_2025 = diemHocLuc_2025 + diemUuTien_2025;
+
+                html += `<h3>🆕 Năm 2025 (Thang điểm 100)</h3>`;
+                html += `<div class="calculation-example">✅ Công thức CHÍNH THỨC từ công cụ BK
+
+Bước 1: Tính "Điểm ĐGNL có hệ số toán × 2"
+= Tổng ĐGNL + Điểm toán = ${dgnlTotal} + ${dgnlMath} = ${diemDGNL_HesoToan} (thang 1500)
+
+Bước 2: Tính Điểm năng lực (quy đổi về thang 100)
+= ${diemDGNL_HesoToan} ÷ 15 = ${diemNangLuc_2025.toFixed(2)}
+
+Bước 3: Tính điểm THPT quy đổi
+= (${tongDiemTHPT.toFixed(2)} ÷ 3) × 10 = ${diemTHPT_qd_2025.toFixed(2)}
+
+Bước 4: Tính điểm học bạ quy đổi  
+= (${cnttUserInputData.hocBa} ÷ 9) × 10 = ${diemHocBa_qd_2025.toFixed(2)}
+
+Bước 5: Tính Điểm học lực
+= (${diemNangLuc_2025.toFixed(2)} × 70%) + (${diemTHPT_qd_2025.toFixed(2)} × 20%) + (${diemHocBa_qd_2025.toFixed(2)} × 10%)
+= ${diemHocLuc_2025.toFixed(2)}
+
+Bước 6: Quy đổi điểm ưu tiên THPT (CHUYỂN THANG 100)
+= ${cnttUserInputData.uuTienTHPT} ÷ 30 × 100 = ${diemUuTienQuyDoi.toFixed(2)} (thang 100)
+
+Bước 7: Tính điểm ưu tiên (GIẢM DẦN từ 2025)
+${diemHocLuc_2025 >= 75 ? 
+`= ${diemUuTienQuyDoi.toFixed(2)} × (100 - ${diemHocLuc_2025.toFixed(2)}) ÷ 25 = ${diemUuTien_2025.toFixed(2)}` :
+`= ${diemUuTienQuyDoi.toFixed(2)} (giữ nguyên vì điểm học lực < 75)`}
+
+🎯 Điểm sàn: 50 điểm → ${tongDiem_2025 >= 50 ? 'ĐẠT' : 'KHÔNG ĐẠT'}
+
+🏁 ĐIỂM XÉT TUYỂN 2025 = ${diemHocLuc_2025.toFixed(2)} + ${diemUuTien_2025.toFixed(2)} = ${tongDiem_2025.toFixed(2)}</div>`;
+            } else {
+                html += `<h3>⚠️ Chưa có thông tin ĐGNL</h3>`;
+                html += `<div class="calculation-example">Bạn chưa nhập điểm ĐGNL nên không thể tính điểm cho phương thức ĐGNL.
+                
+🏁 ĐIỂM XÉT TUYỂN THPT = ${tongDiemTHPT.toFixed(2)} + ${cnttUserInputData.uuTienTHPT} = ${(tongDiemTHPT + cnttUserInputData.uuTienTHPT).toFixed(2)}</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function cnttShowThankYouButton() {
+            const thankYouSection = document.getElementById('cntt-thank-you-section');
+            thankYouSection.style.display = 'block';
+        }
+
+        // CNTT Thank you button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            cnttInitThankYouButton();
+        });
+
+        function cnttInitThankYouButton() {
+            const thankBtn = document.getElementById('cntt-thank-btn');
+            const thankMessage = document.getElementById('cntt-thank-message');
+            
+            if (!thankBtn) return;
+            
+            const hasClicked = localStorage.getItem('cnttUserHasThankYou') === 'true';
+            if (hasClicked) {
+                thankBtn.classList.add('clicked');
+                thankBtn.textContent = '💖 đã cảm ơn';
+                thankBtn.disabled = true;
+            }
+            
+            thankBtn.addEventListener('click', function() {
+                if (!hasClicked && !thankBtn.disabled) {
+                    localStorage.setItem('cnttUserHasThankYou', 'true');
+                    
+                    thankBtn.classList.add('clicked');
+                    thankBtn.textContent = '💖 đã cảm ơn';
+                    thankBtn.disabled = true;
+                    
+                    thankMessage.style.display = 'block';
+                    thankMessage.style.animation = 'fadeIn 0.5s ease-in';
+                    
+                    setTimeout(() => {
+                        thankMessage.style.display = 'none';
+                    }, 4000);
+                }
+            });
+        }
+
+        // SPKT Section JavaScript
+        const toHopMon = {
+            'A00': ['Toán', 'Lý', 'Hóa'],
+            'A01': ['Toán', 'Lý', 'Tiếng Anh'],
+            'C01': ['Toán', 'Văn', 'Lý'],
+            'D01': ['Toán', 'Văn', 'Tiếng Anh'],
+            'D07': ['Toán', 'Hóa', 'Tiếng Anh'],
+            'D90': ['Toán', 'GDCD', 'Tiếng Anh']
+        };
+
+        const nganhDataSPKT = [
+            // Điểm chuẩn 2024 CHÍNH XÁC
+            {nganh: 'Sư phạm tiếng Anh', ma: '7140231V', nam: 2024, diemChuan: 27.5, khoi: 'Sư phạm'},
+            {nganh: 'Công nghệ kỹ thuật Điều khiển & Tự động hóa', ma: '7510303V', nam: 2024, diemChuan: 26.14, khoi: 'Điện'},
+            {nganh: 'Công nghệ Thông tin', ma: '7480201V', nam: 2024, diemChuan: 25.97, khoi: 'CNTT'},
+            {nganh: 'Robot và Trí tuệ nhân tạo (CLC-TV)', ma: '7480108V', nam: 2024, diemChuan: 26.75, khoi: 'CNTT'},
+            {nganh: 'Hệ thống nhúng và Internet vạn vật', ma: '7480109V', nam: 2024, diemChuan: 26.0, khoi: 'CNTT'},
+            {nganh: 'An toàn thông tin', ma: '7480202V', nam: 2024, diemChuan: 25.8, khoi: 'CNTT'},
+            {nganh: 'Công nghệ kỹ thuật Cơ điện tử', ma: '7510203V', nam: 2024, diemChuan: 25.75, khoi: 'Cơ khí'},
+            {nganh: 'Công nghệ kỹ thuật Điện tử, viễn thông', ma: '7510302V', nam: 2024, diemChuan: 25.2, khoi: 'Điện'},
+            {nganh: 'Kế toán', ma: '7340301V', nam: 2024, diemChuan: 24.8, khoi: 'Kinh tế'},
+            {nganh: 'Công nghệ kỹ thuật Ô tô', ma: '7510205V', nam: 2024, diemChuan: 24.7, khoi: 'Cơ khí'},
+            {nganh: 'Thương mại điện tử', ma: '7340122V', nam: 2024, diemChuan: 24.5, khoi: 'Kinh tế'},
+            {nganh: 'Quản lý công nghiệp', ma: '7510601V', nam: 2024, diemChuan: 23.8, khoi: 'Kinh tế'},
+            {nganh: 'Logistics và Quản lý chuỗi cung ứng', ma: '7510605V', nam: 2024, diemChuan: 23.5, khoi: 'Kinh tế'},
+            {nganh: 'Công nghệ kỹ thuật Cơ khí', ma: '7510201V', nam: 2024, diemChuan: 23.2, khoi: 'Cơ khí'},
+            {nganh: 'Công nghệ kỹ thuật Điện, điện tử', ma: '7510301V', nam: 2024, diemChuan: 22.8, khoi: 'Điện'},
+            {nganh: 'Kiến trúc', ma: '7580101V', nam: 2024, diemChuan: 22.5, khoi: 'Xây dựng'},
+            {nganh: 'Sư phạm Công nghệ', ma: '7140246V', nam: 2024, diemChuan: 22.2, khoi: 'Sư phạm'},
+            {nganh: 'Thiết kế đồ họa', ma: '7210403V', nam: 2024, diemChuan: 21.8, khoi: 'Nghệ thuật'},
+            
+            // Điểm chuẩn 2023 CHÍNH XÁC
+            {nganh: 'Kinh doanh quốc tế', ma: '7340120V', nam: 2023, diemChuan: 27.25, khoi: 'Kinh tế'},
+            {nganh: 'Sư phạm tiếng Anh', ma: '7140231V', nam: 2023, diemChuan: 27.2, khoi: 'Sư phạm'},
+            {nganh: 'Thương mại điện tử', ma: '7340122V', nam: 2023, diemChuan: 27.0, khoi: 'Kinh tế'},
+            {nganh: 'An toàn thông tin', ma: '7480202V', nam: 2023, diemChuan: 26.9, khoi: 'CNTT'},
+            {nganh: 'Công nghệ kỹ thuật Cơ điện tử', ma: '7510203V', nam: 2023, diemChuan: 26.9, khoi: 'Cơ khí'},
+            {nganh: 'Kỹ thuật dữ liệu', ma: '7480203V', nam: 2023, diemChuan: 26.81, khoi: 'CNTT'},
+            {nganh: 'Công nghệ kỹ thuật Ô tô', ma: '7510205V', nam: 2023, diemChuan: 26.65, khoi: 'Cơ khí'},
+            {nganh: 'Công nghệ Thông tin', ma: '7480201V', nam: 2023, diemChuan: 26.64, khoi: 'CNTT'},
+            {nganh: 'Robot và Trí tuệ nhân tạo (CLC-TV)', ma: '7480108V', nam: 2023, diemChuan: 26.3, khoi: 'CNTT'},
+            {nganh: 'Công nghệ kỹ thuật Máy tính', ma: '7510304V', nam: 2023, diemChuan: 26.15, khoi: 'CNTT'},
+            {nganh: 'Công nghệ kỹ thuật Điều khiển & Tự động hóa', ma: '7510303V', nam: 2023, diemChuan: 26.1, khoi: 'Điện'},
+            {nganh: 'Công nghệ kỹ thuật Điện tử, viễn thông', ma: '7510302V', nam: 2023, diemChuan: 25.8, khoi: 'Điện'},
+            {nganh: 'Công nghệ kỹ thuật Điện, điện tử', ma: '7510301V', nam: 2023, diemChuan: 25.2, khoi: 'Điện'},
+            {nganh: 'Logistics và Quản lý chuỗi cung ứng', ma: '7510605V', nam: 2023, diemChuan: 24.8, khoi: 'Kinh tế'},
+            {nganh: 'Công nghệ kỹ thuật Cơ khí', ma: '7510201V', nam: 2023, diemChuan: 24.5, khoi: 'Cơ khí'},
+            {nganh: 'Kế toán', ma: '7340301V', nam: 2023, diemChuan: 24.2, khoi: 'Kinh tế'},
+            {nganh: 'Quản lý công nghiệp', ma: '7510601V', nam: 2023, diemChuan: 23.8, khoi: 'Kinh tế'},
+            {nganh: 'Kiến trúc', ma: '7580101V', nam: 2023, diemChuan: 23.5, khoi: 'Xây dựng'},
+            {nganh: 'Sư phạm Công nghệ', ma: '7140246V', nam: 2023, diemChuan: 23.2, khoi: 'Sư phạm'},
+            {nganh: 'Thiết kế đồ họa', ma: '7210403V', nam: 2023, diemChuan: 22.8, khoi: 'Nghệ thuật'},
+            
+            // Điểm chuẩn 2022 CHÍNH XÁC
+            {nganh: 'Công nghệ Thông tin', ma: '7480201V', nam: 2022, diemChuan: 26.75, khoi: 'CNTT'},
+            {nganh: 'Công nghệ Thông tin (CLC-TV)', ma: '7480201TV', nam: 2022, diemChuan: 26.6, khoi: 'CNTT'},
+            {nganh: 'Sư phạm tiếng Anh', ma: '7140231V', nam: 2022, diemChuan: 26.08, khoi: 'Sư phạm'},
+            {nganh: 'Công nghệ kỹ thuật Điều khiển & Tự động hóa', ma: '7510303V', nam: 2022, diemChuan: 25.8, khoi: 'Điện'},
+            {nganh: 'An toàn thông tin', ma: '7480202V', nam: 2022, diemChuan: 25.5, khoi: 'CNTT'},
+            {nganh: 'Công nghệ kỹ thuật Cơ điện tử', ma: '7510203V', nam: 2022, diemChuan: 25.2, khoi: 'Cơ khí'},
+            {nganh: 'Công nghệ kỹ thuật Điện tử, viễn thông', ma: '7510302V', nam: 2022, diemChuan: 24.8, khoi: 'Điện'},
+            {nganh: 'Thương mại điện tử', ma: '7340122V', nam: 2022, diemChuan: 24.5, khoi: 'Kinh tế'},
+            {nganh: 'Công nghệ kỹ thuật Ô tô', ma: '7510205V', nam: 2022, diemChuan: 24.2, khoi: 'Cơ khí'},
+            {nganh: 'Công nghệ kỹ thuật Điện, điện tử', ma: '7510301V', nam: 2022, diemChuan: 23.8, khoi: 'Điện'},
+            {nganh: 'Công nghệ kỹ thuật Cơ khí', ma: '7510201V', nam: 2022, diemChuan: 23.5, khoi: 'Cơ khí'},
+            {nganh: 'Kinh doanh quốc tế', ma: '7340120V', nam: 2022, diemChuan: 23.2, khoi: 'Kinh tế'},
+            {nganh: 'Logistics và Quản lý chuỗi cung ứng', ma: '7510605V', nam: 2022, diemChuan: 22.8, khoi: 'Kinh tế'},
+            {nganh: 'Kế toán', ma: '7340301V', nam: 2022, diemChuan: 22.5, khoi: 'Kinh tế'},
+            {nganh: 'Quản lý công nghiệp', ma: '7510601V', nam: 2022, diemChuan: 21.8, khoi: 'Kinh tế'},
+            {nganh: 'Sư phạm Công nghệ', ma: '7140246V', nam: 2022, diemChuan: 21.5, khoi: 'Sư phạm'},
+            {nganh: 'Kiến trúc', ma: '7580101V', nam: 2022, diemChuan: 21.2, khoi: 'Xây dựng'},
+            {nganh: 'Thiết kế đồ họa', ma: '7210403V', nam: 2022, diemChuan: 20.8, khoi: 'Nghệ thuật'},
+
+            // Các ngành khác với điểm chuẩn 2023
+            {nganh: 'Kiến trúc nội thất', ma: '7580103V', nam: 2023, diemChuan: 23.8, khoi: 'Xây dựng'},
+            {nganh: 'CNKT Xây dựng công trình giao thông', ma: '7580205V', nam: 2023, diemChuan: 23.5, khoi: 'Xây dựng'},
+            {nganh: 'Quản lý xây dựng', ma: '7580302V', nam: 2023, diemChuan: 23.2, khoi: 'Xây dựng'},
+            {nganh: 'Công nghệ may', ma: '7540209V', nam: 2023, diemChuan: 22.8, khoi: 'CN Nhẹ'},
+            {nganh: 'Công nghệ thực phẩm', ma: '7540101V', nam: 2023, diemChuan: 22.5, khoi: 'CN Nhẹ'},
+            {nganh: 'Công nghệ Hóa học', ma: '7510401V', nam: 2023, diemChuan: 22.3, khoi: 'CN Nhẹ'},
+            {nganh: 'Công nghệ vật liệu', ma: '7510402V', nam: 2023, diemChuan: 21.8, khoi: 'CN Nhẹ'},
+            {nganh: 'Công nghệ in', ma: '7520117V', nam: 2023, diemChuan: 21.5, khoi: 'CN Nhẹ'},
+            {nganh: 'Kỹ nghệ gỗ và nội thất', ma: '7549002V', nam: 2023, diemChuan: 20.8, khoi: 'CN Nhẹ'},
+            {nganh: 'Quản trị nhà hàng & Dịch vụ ăn uống', ma: '7810202V', nam: 2023, diemChuan: 20.5, khoi: 'Du lịch'}
+        ];
+
+        // SPKT functions
+        document.getElementById('spkt-to-hop').addEventListener('change', function() {
+            const toHop = this.value;
+            if (toHop && toHopMon[toHop]) {
+                const [mon1, mon2, mon3] = toHopMon[toHop];
+                document.getElementById('spkt-mon2-label').innerHTML = `📊 Điểm ${mon2} - 6 học kỳ <span class="required-star">*</span>`;
+                document.getElementById('spkt-mon3-label').innerHTML = `📊 Điểm ${mon3} - 6 học kỳ <span class="required-star">*</span>`;
+            }
+        });
+
+        document.getElementById('spkt-hocba-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const toHop = document.getElementById('spkt-to-hop').value;
+            if (!toHop) {
+                alert('Vui lòng chọn tổ hợp môn!');
+                return;
+            }
+
+            spktUserInputData = {
+                toHop: toHop,
+                tenMon: toHopMon[toHop],
+                loaiTruong: parseFloat(document.getElementById('spkt-loai-truong').value) || 0,
+                uuTien: parseFloat(document.getElementById('spkt-uu-tien').value) || 0,
+                toan: [
+                    parseFloat(document.getElementById('spkt-toan-hk1-l10').value) || 0,
+                    parseFloat(document.getElementById('spkt-toan-hk2-l10').value) || 0,
+                    parseFloat(document.getElementById('spkt-toan-hk1-l11').value) || 0,
+                    parseFloat(document.getElementById('spkt-toan-hk2-l11').value) || 0,
+                    parseFloat(document.getElementById('spkt-toan-hk1-l12').value) || 0,
+                    parseFloat(document.getElementById('spkt-toan-hk2-l12').value) || 0
+                ],
+                mon2: [
+                    parseFloat(document.getElementById('spkt-mon2-hk1-l10').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon2-hk2-l10').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon2-hk1-l11').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon2-hk2-l11').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon2-hk1-l12').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon2-hk2-l12').value) || 0
+                ],
+                mon3: [
+                    parseFloat(document.getElementById('spkt-mon3-hk1-l10').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon3-hk2-l10').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon3-hk1-l11').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon3-hk2-l11').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon3-hk1-l12').value) || 0,
+                    parseFloat(document.getElementById('spkt-mon3-hk2-l12').value) || 0
+                ]
+            };
+
+            // Kiểm tra dữ liệu đầu vào
+            if (spktUserInputData.toan.some(d => d < 0 || d > 10) || 
+                spktUserInputData.mon2.some(d => d < 0 || d > 10) || 
+                spktUserInputData.mon3.some(d => d < 0 || d > 10)) {
+                alert('Điểm phải nằm trong khoảng từ 0 đến 10!');
+                return;
+            }
+
+            // Cảnh báo nếu có điểm 0
+            if (spktUserInputData.toan.some(d => d === 0) || 
+                spktUserInputData.mon2.some(d => d === 0) || 
+                spktUserInputData.mon3.some(d => d === 0)) {
+                alert('⚠️ Cảnh báo: Có học kỳ bạn nhập điểm 0. Vui lòng kiểm tra lại!');
+            }
+
+            spktCalculateResults();
+        });
+
+        function spktCalculateResults() {
+            // Tính điểm trung bình 6 học kỳ
+            const dtbToan = spktUserInputData.toan.reduce((a, b) => a + b, 0) / 6;
+            const dtbMon2 = spktUserInputData.mon2.reduce((a, b) => a + b, 0) / 6;
+            const dtbMon3 = spktUserInputData.mon3.reduce((a, b) => a + b, 0) / 6;
+
+            // Công thức mới 2025: [(Điểm môn chính × 2 + môn 2 + môn 3) ÷ 4] × 3
+            const diemMoi2025 = ((dtbToan * 2 + dtbMon2 + dtbMon3) / 4) * 3 + spktUserInputData.loaiTruong + spktUserInputData.uuTien;
+            
+            // Công thức cũ: Tổng 3 môn
+            const diemCu = dtbToan + dtbMon2 + dtbMon3 + spktUserInputData.loaiTruong + spktUserInputData.uuTien;
+            
+            const chenhLech = diemMoi2025 - diemCu;
+
+            const scores = {
+                diemMoi2025: diemMoi2025,
+                diemCu: diemCu,
+                chenhLech: chenhLech,
+                dtbToan: dtbToan,
+                dtbMon2: dtbMon2,
+                dtbMon3: dtbMon3
+            };
+
+            spktDisplayResults(scores);
+            spktGenerateDetailedExplanation(scores);
+        }
+
+        function spktDisplayResults(scores) {
+            document.getElementById('spkt-results').style.display = 'block';
+            document.getElementById('spkt-explanation-section').style.display = 'block';
+
+            // Hiển thị điểm
+            document.getElementById('spkt-diem-moi-2025').textContent = scores.diemMoi2025.toFixed(2);
+            document.getElementById('spkt-diem-cu').textContent = scores.diemCu.toFixed(2);
+            document.getElementById('spkt-chenh-lech').textContent = 
+                (scores.chenhLech >= 0 ? '+' : '') + scores.chenhLech.toFixed(2);
+            
+            // Cập nhật mô tả chênh lệch
+            const chenhLechDesc = document.getElementById('spkt-chenh-lech-desc');
+            if (scores.chenhLech > 0) {
+                chenhLechDesc.textContent = 'Công thức mới có lợi hơn';
+                chenhLechDesc.style.color = '#27ae60';
+            } else if (scores.chenhLech < 0) {
+                chenhLechDesc.textContent = 'Công thức cũ có lợi hơn';
+                chenhLechDesc.style.color = '#e74c3c';
+            } else {
+                chenhLechDesc.textContent = 'Không có khác biệt';
+                chenhLechDesc.style.color = '#666';
+            }
+
+            // Tạo thống kê
+            spktCreateStatistics(scores);
+
+            // Tạo bảng so sánh với đầy đủ các ngành
+            spktCreateComparisonTable(scores);
+
+            document.getElementById('spkt-results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function spktCreateStatistics(scores) {
+            const statsContainer = document.getElementById('spkt-statistics');
+            
+            // Tính toán thống kê
+            const tongNganh = nganhDataSPKT.length;
+            const nganhDau = nganhDataSPKT.filter(item => scores.diemMoi2025 >= item.diemChuan).length;
+            const tiLeDau = ((nganhDau / tongNganh) * 100).toFixed(1);
+            
+            const nganhTuongDoi = nganhDataSPKT.filter(item => 
+                scores.diemMoi2025 >= item.diemChuan - 0.5 && scores.diemMoi2025 < item.diemChuan
+            ).length;
+            
+            const nganhCao = nganhDataSPKT.filter(item => 
+                scores.diemMoi2025 >= item.diemChuan + 1.0
+            ).length;
+
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${nganhDau}</div>
+                    <div class="stat-label">Ngành có thể đậu</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${tiLeDau}%</div>
+                    <div class="stat-label">Tỷ lệ đậu dự kiến</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${nganhTuongDoi}</div>
+                    <div class="stat-label">Ngành biên giới</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${nganhCao}</div>
+                    <div class="stat-label">Ngành đậu chắc chắn</div>
+                </div>
+            `;
+        }
+
+        function spktCreateComparisonTable(scores) {
+            const tbody = document.getElementById('spkt-comparison-table').getElementsByTagName('tbody')[0];
+            tbody.innerHTML = '';
+
+            // Sắp xếp theo năm và điểm chuẩn giảm dần
+            const sortedData = [...nganhDataSPKT].sort((a, b) => {
+                if (a.nam !== b.nam) return b.nam - a.nam;
+                return b.diemChuan - a.diemChuan;
+            });
+
+            spktAllResults = sortedData.map(item => {
+                const chenhLech = scores.diemMoi2025 - item.diemChuan;
+                let duDoan = '';
+                let mauNen = '';
+                let resultType = '';
+                
+                if (chenhLech >= 2.0) {
+                    duDoan = '<span class="rat-cao">ĐẬU chắc chắn</span>';
+                    mauNen = '#e3f2fd';
+                    resultType = 'pass';
+                } else if (chenhLech >= 1.0) {
+                    duDoan = '<span class="dau">ĐẬU (Khả năng cao)</span>';
+                    mauNen = '#d5f4e6';
+                    resultType = 'pass';
+                } else if (chenhLech >= 0.5) {
+                    duDoan = '<span class="dau">ĐẬU (Khả năng vừa)</span>';
+                    mauNen = '#e8f5e8';
+                    resultType = 'pass';
+                } else if (chenhLech >= 0) {
+                    duDoan = '<span class="khong-ro">Biên giới</span>';
+                    mauNen = '#fef9e7';
+                    resultType = 'border';
+                } else if (chenhLech >= -0.5) {
+                    duDoan = '<span class="khong-ro">Khó đậu</span>';
+                    mauNen = '#fff3cd';
+                    resultType = 'border';
+                } else {
+                    duDoan = '<span class="truot">TRƯỢT</span>';
+                    mauNen = '#fdeaea';
+                    resultType = 'fail';
+                }
+
+                return {
+                    ...item,
+                    diemBan: scores.diemMoi2025,
+                    chenhLech: chenhLech,
+                    duDoan: duDoan,
+                    mauNen: mauNen,
+                    resultType: resultType
+                };
+            });
+
+            spktRenderTable(spktAllResults);
+        }
+
+        function spktRenderTable(data) {
+            const tbody = document.getElementById('spkt-comparison-table').getElementsByTagName('tbody')[0];
+            tbody.innerHTML = '';
+
+            data.forEach(item => {
+                const row = tbody.insertRow();
+                row.style.backgroundColor = item.mauNen;
+                row.innerHTML = `
+                    <td><strong>${item.nganh}</strong><br><small style="color: #666;">${item.khoi || 'Không xác định'}</small></td>
+                    <td><small style="color: #666;">${item.ma}</small></td>
+                    <td style="text-align: center;"><strong>${item.nam}</strong></td>
+                    <td style="text-align: center;"><strong>${item.diemBan.toFixed(2)}</strong></td>
+                    <td style="text-align: center;">${item.diemChuan.toFixed(2)}</td>
+                    <td style="text-align: center; font-weight: bold; color: ${item.chenhLech >= 0 ? '#27ae60' : '#e74c3c'};">
+                        ${item.chenhLech >= 0 ? '+' : ''}${item.chenhLech.toFixed(2)}
+                    </td>
+                    <td style="text-align: center;">${item.duDoan}</td>
+                `;
+            });
+        }
+
+        function spktApplyFilters() {
+            const yearFilter = document.getElementById('spkt-filter-year').value;
+            const resultFilter = document.getElementById('spkt-filter-result').value;
+            const searchTerm = document.getElementById('spkt-search-major').value.toLowerCase();
+
+            let filteredData = spktAllResults.filter(item => {
+                let matchYear = yearFilter === 'all' || item.nam.toString() === yearFilter;
+                let matchResult = resultFilter === 'all' || item.resultType === resultFilter;
+                let matchSearch = searchTerm === '' || 
+                    item.nganh.toLowerCase().includes(searchTerm) ||
+                    item.ma.toLowerCase().includes(searchTerm) ||
+                    (item.khoi && item.khoi.toLowerCase().includes(searchTerm));
+
+                return matchYear && matchResult && matchSearch;
+            });
+
+            spktRenderTable(filteredData);
+        }
+
+        function spktQuickSearch() {
+            const searchTerm = document.getElementById('spkt-quick-search').value.toLowerCase();
+            const rows = document.querySelectorAll('#spkt-comparison-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                    row.classList.toggle('highlighted', searchTerm !== '');
+                } else {
+                    row.style.display = 'none';
+                    row.classList.remove('highlighted');
+                }
+            });
+        }
+
+        function spktGenerateDetailedExplanation(scores) {
+            const container = document.getElementById('spkt-detailed-calculation');
+            const [tenToan, tenMon2, tenMon3] = spktUserInputData.tenMon;
+
+            let html = `<h3>📊 Chi tiết tính toán với dữ liệu bạn vừa nhập</h3>`;
+            
+            html += `<div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                <strong>📋 Dữ liệu đầu vào:</strong><br>
+                • Tổ hợp môn: <strong>${spktUserInputData.toHop}</strong> (${spktUserInputData.tenMon.join(', ')})<br>
+                • Điểm TB 6 học kỳ ${tenToan}: <strong>${scores.dtbToan.toFixed(2)}</strong><br>
+                • Điểm TB 6 học kỳ ${tenMon2}: <strong>${scores.dtbMon2.toFixed(2)}</strong><br>
+                • Điểm TB 6 học kỳ ${tenMon3}: <strong>${scores.dtbMon3.toFixed(2)}</strong><br>
+                • Điểm cộng trường: <strong>+${spktUserInputData.loaiTruong}</strong><br>
+                • Điểm ưu tiên: <strong>+${spktUserInputData.uuTien}</strong>
+            </div>`;
+
+            // Công thức mới 2025
+            html += `<h3>🆕 Công thức mới 2025 - Nhân đôi điểm môn chính (Toán)</h3>`;
+            const diemChinh2025 = ((scores.dtbToan * 2 + scores.dtbMon2 + scores.dtbMon3) / 4) * 3;
+            html += `<div class="calculation-example">Bước 1: Tính điểm chính theo công thức mới
+• Môn chính (${tenToan}) × 2 = ${scores.dtbToan.toFixed(2)} × 2 = ${(scores.dtbToan * 2).toFixed(2)}
+• Môn 2 (${tenMon2}) = ${scores.dtbMon2.toFixed(2)}
+• Môn 3 (${tenMon3}) = ${scores.dtbMon3.toFixed(2)}
+
+Bước 2: Áp dụng công thức CHÍNH THỨC từ SPKT
+= [(${(scores.dtbToan * 2).toFixed(2)} + ${scores.dtbMon2.toFixed(2)} + ${scores.dtbMon3.toFixed(2)}) ÷ 4] × 3
+= [${(scores.dtbToan * 2 + scores.dtbMon2 + scores.dtbMon3).toFixed(2)} ÷ 4] × 3
+= ${((scores.dtbToan * 2 + scores.dtbMon2 + scores.dtbMon3) / 4).toFixed(2)} × 3
+= ${diemChinh2025.toFixed(2)}
+
+Bước 3: Cộng điểm cộng trường và ưu tiên
+= ${diemChinh2025.toFixed(2)} + ${spktUserInputData.loaiTruong} + ${spktUserInputData.uuTien}
+= <strong>${scores.diemMoi2025.toFixed(2)} điểm</strong></div>`;
+
+            // Công thức cũ
+            html += `<h3>📅 Công thức cũ - Tổng 3 môn không nhân hệ số</h3>`;
+            const diemChinh_cu = scores.dtbToan + scores.dtbMon2 + scores.dtbMon3;
+            html += `<div class="calculation-example">Bước 1: Tính tổng 3 môn
+= ${scores.dtbToan.toFixed(2)} + ${scores.dtbMon2.toFixed(2)} + ${scores.dtbMon3.toFixed(2)}
+= ${diemChinh_cu.toFixed(2)}
+
+Bước 2: Cộng điểm cộng trường và ưu tiên
+= ${diemChinh_cu.toFixed(2)} + ${spktUserInputData.loaiTruong} + ${spktUserInputData.uuTien}
+= <strong>${scores.diemCu.toFixed(2)} điểm</strong></div>`;
+
+            // So sánh và phân tích
+            html += `<h3>📈 So sánh và phân tích chiến lược</h3>`;
+            html += `<div style="background: ${scores.chenhLech > 0 ? '#d5f4e6' : scores.chenhLech < 0 ? '#fdeaea' : '#f8f9fa'}; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                <strong>🔍 Chênh lệch:</strong> ${scores.diemMoi2025.toFixed(2)} - ${scores.diemCu.toFixed(2)} = <strong>${scores.chenhLech >= 0 ? '+' : ''}${scores.chenhLech.toFixed(2)} điểm</strong><br><br>
+                <strong>📊 Phân tích:</strong> ${
+                    scores.chenhLech > 0 ? 
+                    `Công thức mới có lợi cho bạn <strong>${scores.chenhLech.toFixed(2)} điểm</strong> vì ${tenToan} là môn mạnh của bạn. Điểm TB Toán (${scores.dtbToan.toFixed(2)}) được nhân đôi tạo lợi thế.` :
+                    scores.chenhLech < 0 ? 
+                    `Công thức mới bất lợi <strong>${Math.abs(scores.chenhLech).toFixed(2)} điểm</strong> vì ${tenToan} không phải môn mạnh nhất. Bạn có thể cân nhắc cải thiện điểm Toán hoặc chọn ngành phù hợp hơn.` :
+                    'Không có sự khác biệt giữa hai công thức. Điểm của bạn cân bằng giữa các môn.'
+                }<br><br>
+                <strong>💡 Lời khuyên:</strong> ${
+                    scores.chenhLech > 0 ? 
+                    'Hãy tận dụng lợi thế này! Tập trung cải thiện điểm Toán thêm để tối ưu hóa cơ hội đỗ với công thức mới.' :
+                    scores.chenhLech < 0 ?
+                    'Bạn cần cân bằng lại chiến lược học tập. Cố gắng nâng cao điểm Toán hoặc tìm ngành có điểm chuẩn phù hợp hơn.' :
+                    'Hãy duy trì sự cân bằng và cải thiện đồng đều tất cả các môn.'
+                }
+            </div>`;
+
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
+
